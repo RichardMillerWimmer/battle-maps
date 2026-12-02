@@ -1,5 +1,6 @@
-import { NavLink, Route, Routes } from 'react-router-dom'
-import { MapsPage } from './pages/MapsPage'
+import { Navigate, NavLink, Route, Routes } from 'react-router-dom'
+import { CampaignsPage } from './pages/CampaignPage'
+import { HomePage } from './pages/HomePage'
 
 function App() {
     return (
@@ -11,8 +12,12 @@ function App() {
                 </div>
                 <nav className="nav-list" aria-label="Main navigation">
                     <NavLink to="/" end>
+                        <span className="nav-icon">⌂</span>
+                        Home
+                    </NavLink>
+                    <NavLink to="/campaigns">
                         <span className="nav-icon">◈</span>
-                        Maps
+                        Campaigns
                     </NavLink>
                 </nav>
                 <button className="profile" type="button" aria-label="Open profile">
@@ -26,8 +31,10 @@ function App() {
 
             <main className="main-content">
                 <Routes>
-                    <Route path="/" element={<MapsPage />} />
-                    <Route path="*" element={<MapsPage />} />
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/campaigns" element={<CampaignsPage />} />
+                    <Route path="/maps" element={<Navigate to="/campaigns" replace />} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
             </main>
         </div>
