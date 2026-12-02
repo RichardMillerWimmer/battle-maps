@@ -1,0 +1,60 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #ede9fe;
+  background: #111827;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 240px 1fr; background: #111827; }
+.sidebar { display: flex; flex-direction: column; padding: 24px 16px 18px; border-right: 1px solid #273244; background: #172033; }
+.brand { display: flex; align-items: center; gap: 11px; height: 44px; padding: 0 8px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: #1b1730; background: linear-gradient(135deg, #a78bfa, #8b5cf6); font-size: 11px; box-shadow: 0 8px 24px rgba(139, 92, 246, .22); }
+.nav-list { display: grid; gap: 6px; margin-top: 32px; }
+.nav-list a { display: flex; align-items: center; gap: 11px; height: 44px; padding: 0 13px; border-radius: 9px; color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 700; }
+.nav-list a.active { color: #fff; background: #242f46; }
+.nav-icon { color: #a78bfa; font-size: 20px; }
+.profile { margin-top: auto; display: flex; align-items: center; gap: 10px; width: 100%; border: 0; border-top: 1px solid #273244; padding: 18px 8px 0; color: #e2e8f0; background: transparent; text-align: left; }
+.profile span:last-child { display: grid; gap: 2px; }
+.profile strong { font-size: 13px; }
+.profile small { color: #8490a5; font-size: 11px; }
+.avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #3b4661; color: #ddd6fe; font-size: 11px; font-weight: 800; }
+
+.main-content { min-width: 0; background: radial-gradient(circle at 50% 42%, rgba(76, 66, 112, .12), transparent 28%), #111827; }
+.maps-page { min-height: 100vh; padding: 38px 44px 44px; }
+.page-header { display: flex; align-items: center; justify-content: space-between; min-height: 74px; }
+.eyebrow { margin: 0 0 5px; color: #8b96aa; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .13em; }
+h1 { margin: 0; color: #f8fafc; font-size: 30px; line-height: 1.1; letter-spacing: -.04em; }
+.primary-button, .secondary-button { border-radius: 9px; font-weight: 800; transition: .18s ease; }
+.primary-button { height: 44px; padding: 0 16px; border: 1px solid #a78bfa; color: #181329; background: #a78bfa; box-shadow: 0 8px 24px rgba(139, 92, 246, .16); }
+.primary-button span { margin-right: 7px; }
+.primary-button:hover { background: #b7a3f7; transform: translateY(-1px); }
+
+.empty-state { width: min(480px, 72%); min-height: 420px; margin: 74px auto 0; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; text-align: center; }
+.empty-grid { position: absolute; inset: 0 12%; display: grid; grid-template-columns: 1fr 1fr; opacity: .38; mask-image: radial-gradient(circle, black 10%, transparent 68%); }
+.empty-grid span { border: 1px solid #334155; }
+.empty-icon { position: relative; display: grid; place-items: center; width: 82px; height: 82px; border: 1px solid #3a465c; border-radius: 24px; color: #a78bfa; background: #1b2435; font-size: 42px; box-shadow: 0 20px 50px rgba(0, 0, 0, .2); }
+.empty-state h2 { position: relative; margin: 24px 0 8px; color: #f1f5f9; font-size: 20px; }
+.empty-state p { position: relative; max-width: 350px; margin: 0 0 22px; color: #929db0; font-size: 14px; line-height: 1.6; }
+.secondary-button { position: relative; height: 42px; padding: 0 16px; border: 1px solid #3d485d; color: #e2e8f0; background: #202a3d; }
+.secondary-button:hover { border-color: #7180a1; background: #27334a; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .app-shell { grid-template-columns: 72px 1fr; }
+  .sidebar { padding-inline: 10px; }
+  .brand { justify-content: center; padding: 0; }
+  .brand > span:last-child, .nav-list a { font-size: 0; }
+  .nav-list a { justify-content: center; }
+  .nav-icon { font-size: 21px; }
+  .profile { justify-content: center; padding-inline: 0; }
+  .profile > span:last-child { display: none; }
+  .maps-page { padding: 28px 20px; }
+  .empty-state { width: 100%; }
+}
